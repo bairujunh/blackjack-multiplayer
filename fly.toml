@@ -1,0 +1,22 @@
+app = "blackjack-bai"
+primary_region = "hkg"
+
+[build]
+  builder = "npm"
+
+[[vm]]
+  memory = "256mb"
+  cpu_kind = "shared"
+  cpus = 1
+
+[[services]]
+  internal_port = 3000
+  protocol = "tcp"
+
+  [[services.ports]]
+    port = 3000
+    handlers = ["http"]
+
+  [services.concurrency]
+    type = "connections"
+    hard_limit = 50
