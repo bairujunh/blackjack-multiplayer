@@ -1,0 +1,342 @@
+/* ===== 皇家21点 — 全局样式 ===== */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&display=swap');
+
+:root {
+  --gold: #d4a843;
+  --gold-light: #f0d78c;
+  --gold-dark: #8b6914;
+  --felt: #0d5e1a;
+  --bg: #0a0a0f;
+  --panel: #14141f;
+  --text: #e8e8e8;
+  --danger: #b71c1c;
+  --success: #2e7d32;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Microsoft YaHei", "PingFang SC", "Helvetica Neue", sans-serif;
+  background: var(--bg);
+  background-image:
+    radial-gradient(ellipse at 50% 30%, rgba(180,140,60,.08) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 80%, rgba(20,60,40,.15) 0%, transparent 50%);
+  color: var(--text); min-height: 100vh;
+  display: flex; justify-content: center; align-items: flex-start;
+  user-select: none; overflow-x: hidden;
+}
+
+.game-container { width: 1060px; max-width: 100vw; padding: 8px 10px; }
+
+/* ===== 顶栏 ===== */
+.top-bar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 8px 16px; margin-bottom: 6px; gap: 12px; flex-wrap: wrap;
+  background: var(--panel); border-radius: 12px;
+  border: 1px solid rgba(255,255,255,.06);
+}
+.room-info { display: flex; align-items: center; gap: 8px; }
+.room-badge { font-size: 11px; color: #888; }
+.room-code {
+  font-size: 20px; font-weight: 700; letter-spacing: 4px; color: var(--gold-light);
+  font-family: 'Courier New', monospace;
+}
+.room-meta { font-size: 12px; color: #888; }
+.top-actions { display: flex; align-items: center; gap: 8px; }
+
+/* ===== 牌桌 ===== */
+.table-wrapper {
+  padding: 6px; border-radius: 200px;
+  background: linear-gradient(180deg, #5d3a1a, #3e2210, #5d3a1a);
+  box-shadow: 0 0 0 8px #2a1508, 0 0 0 16px #1a0a04, 0 0 0 20px rgba(180,140,60,.15), 0 8px 60px rgba(0,0,0,.6);
+}
+.table {
+  background: radial-gradient(ellipse at 50% 30%, #1a8a30 0%, #0d5e1a 50%, #073a10 100%);
+  border-radius: 194px; padding: 20px 30px 24px;
+  min-height: 420px; position: relative;
+  box-shadow: inset 0 0 120px rgba(0,0,0,.4);
+}
+.table::before {
+  content: ''; position: absolute; inset: 0; border-radius: 194px;
+  background: repeating-linear-gradient(0deg, transparent, transparent 3px, rgba(255,255,255,.008) 3px, rgba(255,255,255,.008) 6px);
+  pointer-events: none; z-index: 0;
+}
+
+/* 庄家区 */
+.dealer-area { text-align: center; margin-bottom: 12px; position: relative; z-index: 1; }
+.dealer-label {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: linear-gradient(135deg, #1a1a2e, #2a2a3e);
+  color: var(--gold); padding: 5px 18px; border-radius: 24px;
+  font-size: 12px; font-weight: bold; letter-spacing: 2px;
+  border: 1px solid rgba(212,168,67,.3); margin-bottom: 8px;
+}
+.dealer-cards { display: flex; justify-content: center; gap: 6px; min-height: 90px; flex-wrap: wrap; }
+.dealer-score {
+  display: inline-block; background: rgba(0,0,0,.6);
+  padding: 3px 14px; border-radius: 10px; font-size: 13px;
+  color: var(--gold-light); margin-top: 6px;
+}
+
+/* 座位 */
+.seats-container { display: flex; flex-direction: column; gap: 18px; position: relative; z-index: 1; }
+.seat-row { display: flex; justify-content: center; gap: 34px; }
+
+.seat {
+  width: 150px; padding: 10px 8px; border-radius: 14px;
+  background: rgba(0,0,0,.35); backdrop-filter: blur(8px);
+  border: 2px solid rgba(255,255,255,.08);
+  text-align: center; transition: all .3s; cursor: pointer; position: relative;
+}
+.seat:hover { background: rgba(255,255,255,.06); transform: translateY(-3px); }
+.seat.empty { border: 2px dashed rgba(255,255,255,.15); }
+.seat.empty:hover { border-color: rgba(255,255,255,.3); }
+.seat.human { border-color: rgba(100,180,255,.5); box-shadow: 0 0 18px rgba(100,180,255,.1); }
+.seat.ai { border-color: rgba(255,170,60,.4); box-shadow: 0 0 18px rgba(255,170,60,.08); }
+.seat.seat-mine { border-color: rgba(100,220,120,.6); box-shadow: 0 0 20px rgba(100,220,120,.2); }
+.seat.active-turn {
+  border-color: #ffd54f !important;
+  box-shadow: 0 0 28px rgba(255,213,79,.4), 0 0 56px rgba(255,213,79,.15) !important;
+  animation: seatPulse .8s ease-in-out infinite; transform: translateY(-5px);
+}
+@keyframes seatPulse {
+  0%,100% { box-shadow: 0 0 28px rgba(255,213,79,.4), 0 0 56px rgba(255,213,79,.15); }
+  50% { box-shadow: 0 0 40px rgba(255,213,79,.6), 0 0 72px rgba(255,213,79,.25); }
+}
+
+.seat-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 2px 10px; border-radius: 12px;
+  font-size: 10px; font-weight: 600; margin-bottom: 6px;
+}
+.seat-badge.human { background: rgba(100,180,255,.25); color: #90caf9; }
+.seat-badge.ai { background: rgba(255,170,60,.2); color: #ffb74d; }
+.seat-badge.empty-badge { background: rgba(255,255,255,.06); color: #888; }
+.seat-name { font-size: 12px; font-weight: 600; margin-bottom: 4px; color: #ccc; }
+.seat-cards-area { display: flex; justify-content: center; gap: 2px; min-height: 52px; flex-wrap: wrap; margin: 4px 0; }
+.seat-info { font-size: 11px; color: #aaa; min-height: 16px; margin: 2px 0; }
+.seat-chips-display { font-size: 10px; color: var(--gold); margin-top: 2px; }
+.seat-bet-display { font-size: 11px; color: #eee; margin-top: 2px; }
+.seat-bet-display .amount { color: var(--gold-light); font-weight: bold; }
+.seat-timer { font-size: 11px; color: #ff8a80; margin-top: 2px; }
+
+.seat-result {
+  display: inline-block; font-size: 12px; font-weight: 700;
+  padding: 2px 10px; border-radius: 8px; margin-top: 3px;
+}
+.seat-result.win { background: rgba(46,125,50,.4); color: #69f0ae; }
+.seat-result.lose { background: rgba(183,28,28,.4); color: #ff8a80; }
+.seat-result.push { background: rgba(255,255,255,.1); color: #aaa; }
+.seat-result.bj { background: rgba(212,168,67,.3); color: #ffd54f; }
+
+/* 卡牌 */
+.card {
+  display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+  width: 50px; height: 72px; background: #fff; border-radius: 6px;
+  font-weight: 700; box-shadow: 0 2px 6px rgba(0,0,0,.4);
+  flex-shrink: 0; cursor: default; transition: transform .2s;
+}
+.card:hover { transform: translateY(-5px); }
+.card .rank { font-size: 18px; line-height: 1; }
+.card .suit { font-size: 22px; line-height: 1; }
+.card.red { color: #c62828; }
+.card.black { color: #1a1a1a; }
+.card.back {
+  background: linear-gradient(135deg, #8b0000 0%, #b71c1c 40%, #7f0000 60%, #5d0000 100%);
+  border: 2px solid #4a0000; position: relative;
+}
+.card.back::after {
+  content: '♠♥♦♣'; position: absolute; inset: 5px; border-radius: 2px;
+  border: 2px solid rgba(255,255,255,.12); display: flex; align-items: center; justify-content: center;
+  font-size: 9px; color: rgba(255,255,255,.12);
+}
+.card.back .rank, .card.back .suit { display: none; }
+.card.small { width: 38px; height: 56px; border-radius: 4px; }
+.card.small .rank { font-size: 13px; }
+.card.small .suit { font-size: 16px; }
+
+/* 控制面板 */
+.controls-area {
+  margin-top: 10px; background: linear-gradient(180deg, #1a1a28, #14141f);
+  border-radius: 14px; padding: 14px 16px;
+  border: 1px solid rgba(255,255,255,.06);
+  box-shadow: 0 6px 24px rgba(0,0,0,.4);
+}
+
+/* 按钮 */
+button {
+  font-family: inherit; border: none; cursor: pointer;
+  font-weight: 600; transition: all .2s; letter-spacing: 1px;
+}
+button:active { transform: scale(.94) !important; }
+
+.btn-primary {
+  background: linear-gradient(135deg, #d4a843, #b8861e); color: #1a0a00;
+  padding: 10px 26px; font-size: 16px; border-radius: 24px;
+  box-shadow: 0 4px 14px rgba(212,168,67,.3);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(212,168,67,.45); }
+
+.btn-hit { background: linear-gradient(135deg, #43a047, #2e7d32); color: #fff; padding: 10px 20px; font-size: 15px; border-radius: 10px; box-shadow: 0 3px 10px rgba(46,125,50,.3); }
+.btn-stand { background: linear-gradient(135deg, #ef6c00, #e65100); color: #fff; padding: 10px 20px; font-size: 15px; border-radius: 10px; box-shadow: 0 3px 10px rgba(230,81,0,.3); }
+.btn-double { background: linear-gradient(135deg, #42a5f5, #1565c0); color: #fff; padding: 10px 20px; font-size: 15px; border-radius: 10px; box-shadow: 0 3px 10px rgba(21,101,192,.3); }
+.btn-split { background: linear-gradient(135deg, #26c6da, #00838f); color: #fff; padding: 10px 20px; font-size: 15px; border-radius: 10px; box-shadow: 0 3px 10px rgba(0,131,143,.3); }
+.btn-surrender { background: linear-gradient(135deg, #ab47bc, #6a1b9a); color: #fff; padding: 10px 16px; font-size: 15px; border-radius: 10px; box-shadow: 0 3px 10px rgba(106,27,154,.3); }
+.btn-insurance { background: linear-gradient(135deg, #f9a825, #f57f17); color: #1a0a00; padding: 10px 20px; font-size: 15px; border-radius: 10px; box-shadow: 0 3px 10px rgba(249,168,37,.3); }
+.btn-secondary { background: rgba(255,255,255,.08); color: #ccc; padding: 8px 16px; font-size: 13px; border-radius: 16px; border: 1px solid rgba(255,255,255,.1); }
+.btn-secondary:hover { background: rgba(255,255,255,.14); }
+.btn-sm { padding: 6px 12px; font-size: 13px; border-radius: 8px; background: rgba(255,255,255,.08); color: #ccc; border: 1px solid rgba(255,255,255,.08); }
+.btn-sm:hover { background: rgba(255,255,255,.14); }
+button:disabled { opacity: .25 !important; cursor: not-allowed !important; transform: none !important; }
+
+/* 准备按钮 */
+.btn-ready {
+  padding: 10px 28px; font-size: 16px; border-radius: 24px; margin: 6px 0;
+  transition: all .2s;
+}
+.btn-ready.ready-no {
+  background: linear-gradient(135deg, #ff8a65, #e64a19); color: #fff;
+  box-shadow: 0 3px 12px rgba(230,74,25,.35);
+}
+.btn-ready.ready-yes {
+  background: linear-gradient(135deg, #66bb6a, #2e7d32); color: #fff;
+  box-shadow: 0 3px 12px rgba(46,125,50,.35);
+}
+.btn-ready:hover { transform: translateY(-2px); filter: brightness(1.1); }
+.ready-summary {
+  font-size: 13px; color: #aaa; margin: 6px 0; padding: 6px 14px;
+  background: rgba(255,255,255,.04); border-radius: 12px; display: inline-block;
+}
+.ready-summary.all-ready { color: #66bb6a; background: rgba(102,187,106,.08); }
+/* 座位上的准备状态 */
+.seat-ready {
+  font-size: 11px; margin-top: 4px; padding: 2px 8px; border-radius: 8px; text-align: center;
+}
+.seat-ready.ready-done { color: #66bb6a; background: rgba(102,187,106,.12); }
+.seat-ready.ready-wait { color: #ff8a65; background: rgba(255,138,101,.12); }
+
+/* 下注面板 */
+.setup-panel, .bet-panel, .action-panel { text-align: center; }
+.setup-hint { font-size: 12px; color: #999; margin-bottom: 10px; }
+.active-count { font-size: 12px; color: var(--gold); margin-bottom: 8px; }
+.bet-row { display: flex; align-items: center; justify-content: center; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
+.bet-row .label { color: #aaa; font-size: 12px; min-width: 50px; }
+.bet-row input {
+  width: 70px; padding: 8px 4px; font-size: 16px; text-align: center;
+  background: #0d0d1a; color: var(--gold-light);
+  border: 2px solid rgba(100,180,255,.3); border-radius: 8px;
+  font-weight: 700; font-family: inherit;
+}
+.bet-row input:focus { outline: none; border-color: rgba(100,180,255,.7); }
+.bet-row .balance { font-size: 10px; color: #666; min-width: 70px; text-align: left; }
+.btn-bet { background: rgba(255,255,255,.06); color: #ccc; padding: 6px 12px; font-size: 15px; border-radius: 6px; border: 1px solid rgba(255,255,255,.1); min-width: 32px; }
+.btn-bet:hover { background: rgba(255,255,255,.12); }
+.ai-bets { font-size: 11px; color: #888; margin: 4px 0 8px; }
+
+.action-panel { display: flex; align-items: center; justify-content: center; gap: 6px; flex-wrap: wrap; }
+.action-panel .player-label { font-size: 12px; color: var(--gold-light); margin-right: 6px; }
+.insurance-info {
+  font-size: 12px; color: #aaa; margin-bottom: 4px; text-align: center;
+  padding: 4px 12px; background: rgba(249,168,37,.08); border-radius: 10px; display: inline-block;
+}
+
+.message-bar {
+  text-align: center; margin-top: 8px; padding: 8px 16px; border-radius: 8px;
+  background: rgba(255,255,255,.03); font-size: 13px; min-height: 34px;
+  display: flex; align-items: center; justify-content: center; color: #bbb;
+}
+
+/* 等待遮罩 */
+.waiting-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,.7);
+  display: flex; align-items: center; justify-content: center; z-index: 100;
+  font-size: 18px; color: var(--gold-light); flex-direction: column; gap: 12px;
+}
+.waiting-overlay .spinner {
+  width: 40px; height: 40px; border: 3px solid rgba(212,168,67,.3);
+  border-top-color: var(--gold); border-radius: 50%;
+  animation: spin .8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ===== 空位选择弹窗 ===== */
+.seat-popup-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,.6);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 100; backdrop-filter: blur(2px);
+}
+.seat-popup {
+  background: var(--panel); border: 1px solid rgba(255,255,255,.1);
+  border-radius: 20px; padding: 24px; width: 320px; max-width: 90vw;
+  text-align: center; box-shadow: 0 12px 48px rgba(0,0,0,.6);
+}
+.seat-popup-title { font-size: 16px; color: var(--gold); margin-bottom: 18px; letter-spacing: 2px; }
+.seat-popup-btns { display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
+.btn-popup {
+  display: flex; flex-direction: column; align-items: center;
+  padding: 14px; border: 2px solid rgba(255,255,255,.1); border-radius: 14px;
+  background: rgba(255,255,255,.03); color: #ccc; cursor: pointer;
+  transition: all .2s; font-family: inherit; text-align: center;
+}
+.btn-popup.sit:hover { border-color: rgba(100,180,255,.6); background: rgba(100,180,255,.1); }
+.btn-popup.ai:hover { border-color: rgba(255,170,60,.5); background: rgba(255,170,60,.1); }
+.btn-popup .popup-icon { font-size: 28px; margin-bottom: 4px; }
+.btn-popup .popup-label { font-size: 16px; font-weight: 700; margin-bottom: 2px; }
+.btn-popup .popup-desc { font-size: 11px; color: #777; }
+.btn-popup-cancel {
+  background: none; border: none; color: #666; font-size: 13px;
+  cursor: pointer; padding: 6px 16px; font-family: inherit;
+}
+.btn-popup-cancel:hover { color: #aaa; }
+
+/* ===== 一人多座面板 ===== */
+.my-seats-section {
+  background: rgba(100,220,120,.05); border: 1px solid rgba(100,220,120,.15);
+  border-radius: 14px; padding: 10px 14px; margin: 8px 0;
+}
+.my-seats-title {
+  font-size: 13px; font-weight: 700; color: #81c784; margin-bottom: 8px; letter-spacing: 0.5px;
+}
+.my-seat-row {
+  display: flex; align-items: center; gap: 8px; padding: 6px 0;
+  border-bottom: 1px solid rgba(255,255,255,.04); flex-wrap: wrap;
+}
+.my-seat-row:last-child { border-bottom: none; }
+.my-seat-label {
+  font-size: 13px; font-weight: 600; color: #ccc; min-width: 50px;
+}
+.btn-leave-seat {
+  background: none; border: 1px solid rgba(255,100,100,.2); color: #ef9a9a;
+  font-size: 14px; cursor: pointer; padding: 2px 8px; border-radius: 8px;
+  font-family: inherit; transition: all .2s;
+}
+.btn-leave-seat:hover { background: rgba(255,100,100,.15); border-color: rgba(255,100,100,.4); }
+
+/* 下注多座位行 */
+.bet-seat-row {
+  display: flex; align-items: center; gap: 6px; padding: 6px 0;
+  border-bottom: 1px solid rgba(255,255,255,.04); flex-wrap: wrap;
+}
+.bet-seat-label {
+  font-size: 13px; font-weight: 600; color: #ccc; min-width: 50px;
+}
+
+/* ===== 手机端 ===== */
+@media (max-width: 800px) {
+  .table { border-radius: 30px; padding: 12px 8px 16px; min-height: 340px; }
+  .table::before { border-radius: 30px; }
+  .table-wrapper { border-radius: 40px; padding: 4px; }
+  .seat { width: 100px; padding: 8px 4px; border-radius: 10px; }
+  .seat-row { gap: 6px; }
+  .card { width: 36px; height: 52px; border-radius: 4px; }
+  .card .rank { font-size: 13px; }
+  .card .suit { font-size: 16px; }
+  .card.small { width: 28px; height: 42px; }
+  .card.small .rank { font-size: 10px; }
+  .card.small .suit { font-size: 13px; }
+  .dealer-cards { min-height: 60px; }
+  .top-bar { padding: 6px 10px; }
+  .room-code { font-size: 16px; letter-spacing: 2px; }
+  .btn-primary { padding: 8px 20px; font-size: 14px; }
+  .controls-area { padding: 10px 8px; }
+}

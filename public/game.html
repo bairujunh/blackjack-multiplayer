@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>皇家21点 · 对局中</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div class="game-container">
+  <!-- 顶栏 -->
+  <div class="top-bar">
+    <div class="room-info">
+      <span class="room-badge">🏠 房间</span>
+      <span class="room-code" id="roomCode">----</span>
+      <button class="btn-sm" onclick="copyRoomLink()" title="复制链接">📋</button>
+    </div>
+    <div class="room-meta">
+      <span id="playerCount">👤 1人</span>
+      <span id="roundInfo" style="margin-left:8px;"></span>
+    </div>
+    <div class="top-actions">
+      <span id="hostBadge" style="display:none;color:var(--gold);font-size:11px;margin-right:8px;">👑 房主</span>
+      <button class="btn-sm btn-secondary" onclick="leaveRoom()">🚪 离开</button>
+    </div>
+  </div>
+
+  <!-- 牌桌 -->
+  <div class="table-wrapper">
+    <div class="table" id="table">
+      <!-- 庄家 -->
+      <div class="dealer-area">
+        <div class="dealer-label"><span class="icon">🏦</span> 庄 家</div>
+        <div class="dealer-cards" id="dealerCards"></div>
+        <div class="dealer-score" id="dealerScore"></div>
+      </div>
+      <!-- 6个座位 -->
+      <div class="seats-container" id="seatsContainer"></div>
+    </div>
+  </div>
+
+  <!-- 控制区 -->
+  <div class="controls-area" id="controlsArea"></div>
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/js/socket.js"></script>
+<script src="/js/renderer.js"></script>
+<script>
+// ========== 启动 ==========
+const action = sessionStorage.getItem('bjAction');
+const name = sessionStorage.getItem('bjName') || '玩家';
+const code = sessionStorage.getItem('bjCode') || '';
+
+if (!action) {
+  window.location.href = '/';
+} else {
+  initClient(action, name, code);
+}
+</script>
+</body>
+</html>

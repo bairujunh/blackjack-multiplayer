@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>皇家21点 - 多人联机</title>
+<link rel="stylesheet" href="/css/style.css">
+<style>
+/* 首页特有样式 */
+.landing {
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; min-height: 100vh; padding: 20px;
+  text-align: center;
+}
+.landing .logo { font-size: 64px; margin-bottom: 8px; }
+.landing h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 36px; color: var(--gold);
+  letter-spacing: 8px; margin-bottom: 8px;
+  text-shadow: 0 0 30px rgba(212,168,67,.3);
+}
+.landing .subtitle { color: #999; font-size: 14px; margin-bottom: 40px; letter-spacing: 2px; }
+.landing .card-form {
+  background: var(--panel); border: 1px solid rgba(255,255,255,.08);
+  border-radius: 20px; padding: 32px 28px; width: 400px; max-width: 90vw;
+  box-shadow: 0 8px 40px rgba(0,0,0,.4);
+}
+.landing .card-form h2 { color: #ccc; font-size: 18px; margin-bottom: 20px; letter-spacing: 1px; }
+.landing .card-form input {
+  width: 100%; padding: 14px; font-size: 16px; text-align: center;
+  background: rgba(255,255,255,.05); color: #fff;
+  border: 2px solid rgba(255,255,255,.1); border-radius: 12px;
+  margin-bottom: 14px; font-family: inherit; letter-spacing: 2px;
+  transition: border-color .3s;
+}
+.landing .card-form input:focus { outline: none; border-color: var(--gold); }
+.landing .card-form input::placeholder { color: #555; letter-spacing: 1px; }
+.landing .card-form button {
+  width: 100%; padding: 14px; font-size: 17px; margin-top: 4px;
+}
+.landing .divider {
+  display: flex; align-items: center; gap: 12px;
+  margin: 20px 0; color: #555; font-size: 12px;
+}
+.landing .divider::before, .landing .divider::after {
+  content: ''; flex: 1; height: 1px;
+  background: rgba(255,255,255,.08);
+}
+.landing .footer { margin-top: 40px; color: #444; font-size: 11px; }
+</style>
+</head>
+<body>
+<div class="landing">
+  <div class="logo">🃏</div>
+  <h1>皇家21点</h1>
+  <p class="subtitle">多 人 联 机 · 实 时 对 战</p>
+
+  <div class="card-form" id="createForm">
+    <h2>🚀 创建房间</h2>
+    <input type="text" id="createName" placeholder="你的昵称" maxlength="12" autocomplete="off">
+    <button class="btn-primary" onclick="createRoom()">创建房间</button>
+
+    <div class="divider">或者</div>
+
+    <h2 style="margin-top:4px;">🔗 加入房间</h2>
+    <input type="text" id="joinCode" placeholder="房间码（如 XK4M9P）" maxlength="6" autocomplete="off" style="text-transform:uppercase;">
+    <input type="text" id="joinName" placeholder="你的昵称" maxlength="12" autocomplete="off">
+    <button class="btn-primary" onclick="joinRoom()">加入房间</button>
+  </div>
+
+  <p class="footer">🃏 朋友输入房间码即可加入 · 手机电脑都能玩</p>
+</div>
+
+<script>
+function createRoom() {
+  const name = document.getElementById('createName').value.trim();
+  if (!name) { alert('请输入昵称'); return; }
+  sessionStorage.setItem('bjName', name);
+  sessionStorage.setItem('bjAction', 'create');
+  window.location.href = '/game';
+}
+
+function joinRoom() {
+  const code = document.getElementById('joinCode').value.trim().toUpperCase();
+  const name = document.getElementById('joinName').value.trim();
+  if (!code) { alert('请输入房间码'); return; }
+  if (!name) { alert('请输入昵称'); return; }
+  sessionStorage.setItem('bjName', name);
+  sessionStorage.setItem('bjCode', code);
+  sessionStorage.setItem('bjAction', 'join');
+  window.location.href = '/game';
+}
+
+// 回车提交
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') {
+    const code = document.getElementById('joinCode').value.trim();
+    if (code) joinRoom();
+    else createRoom();
+  }
+});
+</script>
+</body>
+</html>
